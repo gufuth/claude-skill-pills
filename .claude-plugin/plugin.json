@@ -1,0 +1,8 @@
+{
+  "name": "skill-pills",
+  "version": "0.3.1",
+  "license": "MIT",
+  "description": "Zero-LLM skill indicator: a compact pill on each skill load, a persistent live strip above the prompt, and a /skills-today history pane.",
+  "types": "./types/index.d.ts",
+  "author": { "name": "Ian Luna" }
+}
