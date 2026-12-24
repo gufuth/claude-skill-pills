@@ -1,13 +1,12 @@
 {
-  "name": "skill-pills-local",
-  "owner": { "name": "Ian" },
-  "metadata": { "description": "Local marketplace that keeps the skill-pills mod installed across sessions." },
+  "name": "claude-skill-pills",
+  "owner": { "name": "Ian Luna" },
+  "metadata": { "description": "See which skills Claude Code actually used." },
   "plugins": [
     {
       "name": "skill-pills",
       "source": "./",
-      "description": "Zero-LLM skill indicator: inline pill, persistent live strip above the prompt, /skills-today history pane.",
-      "version": "0.2.0"
+      "description": "Zero-LLM skill indicator: inline pill, persistent live strip above the prompt, /skills-today history pane."
     }
   ]
 }
