@@ -2,9 +2,18 @@ name: tests
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "27 9 * * 1"
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,3 +22,11 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate .
       - run: claude plugin test .
+      - name: Install the way the README says, then test the installed copy
+        run: |
+          claude plugin marketplace add ./
+          claude plugin install skill-pills@claude-skill-pills
+          claude plugin list
+          claude plugin details skill-pills@claude-skill-pills
+          node -e "const f=require('fs'),p=require('path');const j=JSON.parse(f.readFileSync(p.join(require('os').homedir(),'.claude/plugins/installed_plugins.json')));f.writeFileSync('installed-path.txt',[j.plugins['skill-pills@claude-skill-pills']].flat()[0].installPath)"
+          claude plugin test "$(cat installed-path.txt)"
